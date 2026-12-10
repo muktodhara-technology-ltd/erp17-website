@@ -1,0 +1,12 @@
+.git
+node_modules
+.next
+.next-dev
+out
+out.zip
+*.zip
+.env*
+.vercel
+npm-debug.log*
+Dockerfile
+.dockerignore
