@@ -1,0 +1,227 @@
+<!--
+  প্রাইসিং পেজ — দাম, প্যাকেজ, অ্যাড-অন, সেবা ও সাধারণ জিজ্ঞাসা সব assets/js/pricing.js-এর ডেটা অংশে।
+  দাম বদলাতে সেখানে শুধু সংখ্যা বদলান। এই ফাইলে শুধু স্থির লেখা আর কাঠামো।
+-->
+<section class="hero wrap">
+  <span class="pill">{{i:check}} [[14-day free trial, no payment needed||১৪ দিনের ফ্রি ট্রায়াল, কোনো পেমেন্ট লাগবে না]]</span>
+  <h1>[[Start with just what you need. Grow when your business does.||যা দরকার শুধু সেটুকু দিয়ে শুরু করুন, ব্যবসা বাড়লে বাড়ান]]</h1>
+  <p class="lede">[[One module from ৳1,000/month, the complete ERP from ৳5,000/month, and Business Email and SMS Portal are free. Every package covers the essentials. Add a small slab when your team or membership grows, and add-ons like time tracking, SMS or AI only when you need them.||একটি মডিউল ৳১,০০০/মাস থেকে, পুরো ERP ৳৫,০০০/মাস থেকে, আর Business Email ও SMS Portal ফ্রি। প্রতিটি প্যাকেজের বেসে দরকারি সবকিছু আছে। কর্মী বা সদস্য বাড়লে ছোট স্ল্যাব, আর টাইম ট্র্যাকিং, SMS বা AI লাগলে শুধু সেই অ্যাড-অন যোগ করুন।]]</p>
+  <div class="toggle" role="group" {{aria:Billing period||বিলিং সময়কাল}}>
+    <button type="button" data-bill="monthly" aria-pressed="true">[[Monthly||মাসিক]]</button>
+    <button type="button" data-bill="half" aria-pressed="false">[[6 months||৬ মাস]] <span class="save">[[15 days free||১৫ দিন ফ্রি]]</span></button>
+    <button type="button" data-bill="annual" aria-pressed="false">[[Yearly||বার্ষিক]] <span class="save">[[2 months free||২ মাস ফ্রি]]</span></button>
+  </div>
+  <p class="vat-note">[[All prices exclude VAT. Pay 6 months ahead and you're billed for 5½; pay a year ahead and you're billed for 10.||সব দাম VAT ব্যতীত। ৬ মাস অগ্রিমে সাড়ে ৫ মাসের বিল, বার্ষিক অগ্রিমে ১০ মাসের বিল।]]</p>
+</section>
+
+<nav class="subnav" {{aria:Sections of this page||এই পেজের অংশ}}>
+  <div class="wrap">
+    <a href="#glance">[[At a glance||এক নজরে]]</a>
+    <a href="#solutions">[[Single solutions||সিঙ্গেল সলিউশন]]</a>
+    <a href="#erp">Complete ERP</a>
+    <a href="#addons">[[Add-ons||অ্যাড-অন]]</a>
+    <a href="#services">[[Setup & payment||সেটআপ ও পেমেন্ট]]</a>
+    <a href="#faq">FAQ</a>
+  </div>
+</nav>
+
+<div class="wrap">
+
+  <!-- ===== এক নজরে সব দাম ===== -->
+  <section class="glance" id="glance" aria-labelledby="glance-h">
+    <div class="glance-h">
+      <div>
+        <h2 id="glance-h">[[All prices at a glance||এক নজরে সব দাম]]</h2>
+        <p id="glance-sub"></p>
+      </div>
+    </div>
+    <div class="board" id="board"></div>
+    <p class="bd-foot">[[All prices exclude VAT.||সব দাম VAT ব্যতীত।]] <a href="#services">[[See setup, migration and integration charges||সেটআপ, মাইগ্রেশন ও ইন্টিগ্রেশন চার্জ দেখুন]]</a></p>
+  </section>
+
+  <!-- ===== সিঙ্গেল সলিউশন ===== -->
+  <section class="sec" id="solutions" aria-labelledby="sol-h">
+    <div class="sec-head">
+      <div>
+        <div class="eyebrow">[[For one job||একটি কাজের জন্য]]</div>
+        <h2 id="sol-h">[[Single solutions||সিঙ্গেল সলিউশন]]</h2>
+        <p>[[Each module has one base price that covers the essentials. Press "Order now" to see suggested add-ons for your package with prices. Tick what you need, or go straight ahead.||প্রতিটি মডিউলের একটি বেস দাম, তাতে দরকারি সবকিছু আছে। "অর্ডার করুন" চাপলে আপনার প্যাকেজের জন্য প্রস্তাবিত অ্যাড-অন দামসহ দেখাবে। যা লাগবে টিক দিন, না লাগলে সরাসরি এগিয়ে যান।]]</p>
+      </div>
+    </div>
+    <div class="sol-grid" id="sol-grid"></div>
+
+    <div class="path">
+      <h2>[[Start with one today, run the whole ERP tomorrow||আজ একটি দিয়ে শুরু, কাল পুরো ERP]]</h2>
+      <p>[[Every solution runs on the same ERP17 platform, so adding a module never means installing new software or moving your data.||সব সলিউশন একই ERP17 প্ল্যাটফর্মে চলে। তাই মডিউল যোগ করলে নতুন সফটওয়্যার বসাতে বা ডেটা সরাতে হয় না।]]</p>
+      <ol class="steps">
+        <li><b>[[Pick one solution||একটি সলিউশন নিন]]</b><span>[[Such as CRM or HRM. Try it free for 14 days.||যেমন CRM বা HRM। ১৪ দিন ফ্রি ব্যবহার করে দেখুন।]]</span></li>
+        <li><b>[[Grow with slabs and add-ons||বাড়লে স্ল্যাব আর অ্যাড-অন]]</b><span>[[A small slab when your team or membership grows; add-ons for time tracking, SMS or AI. No need to change your package.||কর্মী বা সদস্য বাড়লে ছোট স্ল্যাব; টাইম ট্র্যাকিং, SMS বা AI লাগলে অ্যাড-অন। পুরো প্যাকেজ বদলাতে হয় না।]]</span></li>
+        <li><b>[[Complete ERP when you need it||প্রয়োজনে Complete ERP]]</b><span>[[Need several modules? Upgrade to ERP Growth or Business with your data intact.||একাধিক মডিউল দরকার হলে ডেটা অক্ষত রেখেই ERP Growth বা Business-এ আপগ্রেড করুন।]]</span></li>
+      </ol>
+      <div class="offer" id="free-offer">
+        <p>[[<strong>Start free:</strong> <b>Business Email</b> (5 mailboxes · 10 GB) and <b>SMS Portal</b> (100 SMS a month), with no monthly charge.||<strong>ফ্রি দিয়ে শুরু করুন:</strong> <b>Business Email</b> (৫টি ইমেইল · ১০ GB) আর <b>SMS Portal</b> (মাসে ১০০ SMS), কোনো মাসিক চার্জ নেই।]]</p>
+        <button type="button" class="btn btn-primary" data-go="email">[[See free modules||ফ্রি মডিউল দেখুন]]</button>
+      </div>
+      <p class="path-more">[[Need other modules, or more than three?||অন্য মডিউল বা ৩টির বেশি কাজ দরকার?]] <a href="#erp">[[See Complete ERP||Complete ERP দেখুন]]</a></p>
+    </div>
+  </section>
+
+  <!-- ===== Complete ERP ===== -->
+  <section class="sec" id="erp" aria-labelledby="erp-h">
+    <div class="sec-head">
+      <div>
+        <div class="eyebrow">[[For the whole business||পুরো ব্যবসার জন্য]]</div>
+        <h2 id="erp-h">Complete ERP</h2>
+        <p>[[CRM, HRM, Accounts, VAT and POS through to E-Commerce, all on one platform. Start with 3 modules of your choice, or take all 10 together. The table below compares every plan.||CRM, HRM, Accounts, VAT, POS থেকে E-Commerce, সব এক প্ল্যাটফর্মে। পছন্দের ৩টি মডিউল দিয়ে শুরু করুন, অথবা সব ১০টি একসাথে নিন। কোন প্ল্যানে কী আছে তা নিচের তুলনা টেবিলে দেখুন।]]</p>
+      </div>
+    </div>
+    <div class="tiers" id="tiers"></div>
+    <details class="compare" id="compare">
+      <summary>[[What each plan includes: full comparison||কোন প্ল্যানে কী আছে: পূর্ণ তুলনা]] {{i:chev}}</summary>
+      <div class="tbl"><table id="cmp-table"></table></div>
+    </details>
+  </section>
+
+  <!-- ===== অ্যাড-অন ===== -->
+  <section class="sec" id="addons" aria-labelledby="add-h">
+    <div class="sec-head">
+      <div>
+        <div class="eyebrow">[[Beyond the package||প্যাকেজের বাইরে]]</div>
+        <h2 id="add-h">[[Add only what you need||যার যা লাগে, শুধু সেটুকু যোগ করুন]]</h2>
+        <p>[[Not everyone needs time tracking, SMS, AI or Google APIs, and each has its own running cost. Keeping them out of the packages keeps package prices low. When you order, the add-ons that suit your package are shown first.||টাইম ট্র্যাকিং, SMS, AI বা Google API সবার লাগে না, আর প্রতিটির পেছনে আলাদা খরচ আছে। তাই এগুলো প্যাকেজে ধরা নেই, প্যাকেজের দামও কম থাকে। অর্ডারের সময় আপনার প্যাকেজের জন্য মানানসই অ্যাড-অন আগে দেখানো হবে।]]</p>
+      </div>
+    </div>
+    <div class="picks add-filter" id="add-filter" role="group" {{aria:Add-on type||অ্যাড-অনের ধরন}}></div>
+    <div class="addon-grid" id="addon-grid"></div>
+    <p class="add-foot">[[All prices exclude VAT. Prepaid packs are bought once, not every month.||সব দাম VAT ব্যতীত। প্রিপেইড প্যাক একবার কিনলেই হয়, প্রতি মাসে নয়।]]</p>
+  </section>
+
+  <!-- ===== সেটআপ ও সেবা ===== -->
+  <section class="sec" id="services" aria-labelledby="svc-h">
+    <div class="sec-head">
+      <div>
+        <div class="eyebrow">[[One-time||এককালীন]]</div>
+        <h2 id="svc-h">[[Setup, migration & integration||সেটআপ, মাইগ্রেশন ও ইন্টিগ্রেশন]]</h2>
+        <p>[[Plans you activate online have no setup cost. Pay a year in advance and Complete ERP implementation is half price.||অনলাইনে চালু হওয়া প্ল্যানে কোনো সেটআপ খরচ নেই। বার্ষিক অগ্রিম নিলে Complete ERP-এর ইমপ্লিমেন্টেশন ফি অর্ধেক।]]</p>
+      </div>
+    </div>
+    <div class="svc" id="svc"></div>
+  </section>
+
+  <!-- ===== পেমেন্ট ===== -->
+  <section class="sec" id="billing" aria-labelledby="bill-h">
+    <div class="sec-head">
+      <div>
+        <div class="eyebrow">[[Payment||পেমেন্ট]]</div>
+        <h2 id="bill-h">[[Pay further ahead, save more||যত বেশি সময়ের অগ্রিম, তত বেশি সাশ্রয়]]</h2>
+      </div>
+    </div>
+    <div class="bill-grid">
+      <div class="bill"><h4>[[Monthly||মাসিক]]</h4><div class="v">[[List price||লিস্ট দাম]]</div><p>[[Pay every month and switch to 6-monthly or yearly any time. Full implementation fee for Complete ERP.||প্রতি মাসে পেমেন্ট, যেকোনো সময় ৬ মাস বা বার্ষিকে যাওয়া যায়। Complete ERP-এ পূর্ণ ইমপ্লিমেন্টেশন ফি।]]</p></div>
+      <div class="bill"><h4>[[6 months in advance||৬ মাস অগ্রিম]]</h4><div class="v">[[15 days free||১৫ দিন ফ্রি]]</div><p>[[Use 6 months, pay for 5½.||৬ মাস ব্যবহার, সাড়ে ৫ মাসের বিল।]]</p></div>
+      <div class="bill best"><h4>[[1 year in advance||বার্ষিক অগ্রিম]]</h4><div class="v">[[2 months free||২ মাস ফ্রি]]</div><p>[[Use 12 months, pay for 10. Complete ERP implementation is 50% off.||১২ মাস ব্যবহার, ১০ মাসের বিল। Complete ERP-এর ইমপ্লিমেন্টেশন ফি ৫০% কম।]]</p></div>
+      <div class="bill"><h4>[[2 years in advance||২ বছর অগ্রিম]]</h4><div class="v">[[25% off||২৫% ছাড়]]</div><p>[[Plus a price lock: no price increase for 2 years.||সাথে প্রাইস লক: ২ বছর কোনো মূল্যবৃদ্ধি হবে না।]]</p></div>
+    </div>
+    <div class="pay"><span>bKash</span><span>Nagad</span><span>[[Debit/credit card||ডেবিট/ক্রেডিট কার্ড]]</span><span>[[Bank transfer||ব্যাংক ট্রান্সফার]]</span> <p>[[Secure payment through SSLCOMMERZ||SSLCOMMERZ-এর মাধ্যমে নিরাপদ পেমেন্ট]]</p></div>
+    <p class="add-foot">[[Cancellations and refunds follow our <a href="refund.html">Refund &amp; Cancellation Policy</a> and <a href="terms.html">Terms &amp; Conditions</a>.||বাতিল ও রিফান্ডের নিয়ম: <a href="refund.html">রিফান্ড ও ক্যানসেলেশন পলিসি</a> এবং <a href="terms.html">শর্তাবলি</a>।]]</p>
+  </section>
+
+  <!-- ===== কেন ERP17 ===== -->
+  <section class="sec" {{aria:Why ERP17||কেন ERP17}}>
+    <div class="trust">
+      <div><b><span lang="en">9+ years</span><span lang="bn">৯+ বছর</span></b><span>[[building business software in Bangladesh||বাংলাদেশে বিজনেস সফটওয়্যার তৈরির অভিজ্ঞতা]]</span></div>
+      <div><b>[[10 modules||১০টি মডিউল]]</b><span>[[From CRM and HRM to POS and E-Commerce||CRM ও HRM থেকে POS ও E-Commerce]]</span></div>
+      <div><b>[[Mushak reports||মূসক রিপোর্ট]]</b><span>[[6.1, 6.2, 6.3, 6.6 and 9.1 straight from the software||৬.১, ৬.২, ৬.৩, ৬.৬, ৯.১ সরাসরি সফটওয়্যার থেকে]]</span></div>
+      <div><b>[[Dhaka & Chattogram||ঢাকা ও চট্টগ্রাম]]</b><span>[[On-site training and support from two offices||দুই অফিস থেকে অন-সাইট ট্রেনিং ও সাপোর্ট]]</span></div>
+    </div>
+  </section>
+
+  <!-- ===== সাধারণ জিজ্ঞাসা ===== -->
+  <section class="sec faq-split" id="faq" aria-labelledby="faq-h">
+    <div class="sec-head"><div><div class="eyebrow">[[FAQ||সাধারণ জিজ্ঞাসা]]</div><h2 id="faq-h">[[Answers to your questions||আপনার প্রশ্নের উত্তর]]</h2><p>[[Still unsure? Call or WhatsApp 01982-211000 and we'll help you choose.||এখনো নিশ্চিত নন? কল বা WhatsApp করুন ০১৯৮২-২১১০০০ নম্বরে, আমরা বেছে নিতে সাহায্য করব।]]</p></div></div>
+    <div class="faq" id="faq-list"></div>
+  </section>
+</div>
+
+<section class="wrap" style="padding-block:8px 72px">
+  <div class="final">
+    <div>
+      <h2>[[Not sure which package to choose?||কোন প্যাকেজ নেবেন ঠিক করতে পারছেন না?]]</h2>
+      <p>[[Tell us about your business and our team will recommend the right plan, with no obligation.||আপনার ব্যবসার কথা শুনে আমাদের টিম সঠিক প্ল্যান বলে দেবে, কোনো বাধ্যবাধকতা ছাড়া।]]</p>
+    </div>
+    <div class="btns">
+      <button type="button" class="btn btn-primary btn-lg" data-lead="advice">[[Get free advice||ফ্রি পরামর্শ নিন]]</button>
+      <a class="btn btn-outline btn-lg" href="tel:+8801982211000">{{i:phone}} <span lang="en">01982-211000</span><span lang="bn">০১৯৮২-২১১০০০</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== অর্ডার পপআপ (প্যাকেজ + প্রস্তাবিত অ্যাড-অন + বাকি সব অ্যাড-অন) ===== -->
+<dialog id="order" aria-labelledby="o-title">
+  <div class="o-wrap">
+    <div class="o-head">
+      <div><div class="eyebrow">[[Order||অর্ডার]]</div><h3 id="o-title"></h3><p id="o-sub"></p></div>
+      <button type="button" class="x" data-oclose {{aria:Close||বন্ধ করুন}}>{{i:x}}</button>
+    </div>
+    <div class="o-body">
+      <div class="o-bill" role="group" {{aria:Billing||বিলিং}}>
+        <button type="button" data-obill="monthly">[[Monthly||মাসিক]]</button>
+        <button type="button" data-obill="half">[[6 months||৬ মাস]] <span class="save">[[15 days free||১৫ দিন ফ্রি]]</span></button>
+        <button type="button" data-obill="annual">[[Yearly||বার্ষিক]] <span class="save">[[2 months free||২ মাস ফ্রি]]</span></button>
+      </div>
+      <div class="o-base" id="o-base"></div>
+      <div class="o-sec" id="o-picks-sec" hidden>
+        <h4 id="o-picks-h"></h4>
+        <p id="o-picks-note"></p>
+        <div class="picks" id="o-picks"></div>
+      </div>
+      <div class="o-sec" id="o-sug-sec">
+        <h4>[[Suggested add-ons for your package||আপনার প্যাকেজের জন্য প্রস্তাবিত অ্যাড-অন]]</h4>
+        <p>[[These aren't included in the package. Tick what you need and set the quantity. You can add or remove them any time later.||এগুলো প্যাকেজে ধরা নেই। যা লাগবে তাতে টিক দিন, সংখ্যা ঠিক করুন। পরে যেকোনো সময় যোগ বা বাদ দেওয়া যাবে।]]</p>
+        <div class="o-list" id="o-sug"></div>
+      </div>
+      <details class="o-more" id="o-more">
+        <summary><span id="o-more-label"></span>{{i:chev}}</summary>
+        <div class="o-more-body">
+          <input type="search" class="o-search" id="o-search" {{ph:Search, e.g. SMS or AI||খুঁজুন, যেমন SMS বা AI}} {{aria:Search add-ons||অ্যাড-অন খুঁজুন}}>
+          <div id="o-more-list"></div>
+        </div>
+      </details>
+    </div>
+    <div class="o-foot">
+      <div class="o-tot"><span>[[Total||মোট]]</span><b class="num" id="o-total"></b></div>
+      <div class="o-meta" id="o-meta"></div>
+      <div class="o-btns">
+        <button type="button" class="btn btn-ghost" id="o-skip">[[Continue without add-ons||অ্যাড-অন ছাড়া এগিয়ে যান]]</button>
+        <button type="button" class="btn btn-primary" id="o-go"></button>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<!-- ===== ডেমো / ট্রায়ালের অনুরোধ ===== -->
+<dialog id="lead" aria-labelledby="lead-h">
+  <div id="lead-form-view">
+    <div class="m-h">
+      <div><h3 id="lead-h">[[Request a free demo or trial||ফ্রি ডেমো / ট্রায়াল অনুরোধ]]</h3><p>[[Share your details and our team will contact you shortly.||তথ্য দিন, আমাদের টিম দ্রুত যোগাযোগ করবে।]]</p></div>
+      <button type="button" class="x" data-close {{aria:Close||বন্ধ করুন}}>{{i:x}}</button>
+    </div>
+    <form class="m-b" id="lead-form" novalidate>
+      <div class="f"><label for="f-plan">[[Selected package||নির্বাচিত প্যাকেজ]]</label><textarea id="f-plan" name="plan" readonly rows="3" style="width:100%;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;font:inherit;font-size:14px;font-weight:600;background:var(--brand-50);color:var(--brand-800);resize:vertical"></textarea></div>
+      <div class="f"><label for="f-name">[[Your name *||আপনার নাম *]]</label><input id="f-name" name="name" required autocomplete="name"></div>
+      <div class="f"><label for="f-company">[[Company name *||প্রতিষ্ঠানের নাম *]]</label><input id="f-company" name="company" required autocomplete="organization"></div>
+      <div class="f"><label for="f-designation">[[Designation *||পদবি *]]</label><input id="f-designation" name="designation" required autocomplete="organization-title"></div>
+      <div class="f"><label for="f-phone">[[Mobile number *||মোবাইল নম্বর *]]</label><input id="f-phone" name="phone" required inputmode="tel" autocomplete="tel" placeholder="01XXXXXXXXX"></div>
+      <div class="f"><label for="f-email">[[Email *||ইমেইল *]]</label><input id="f-email" name="email" type="email" required autocomplete="email" placeholder="name@company.com"></div>
+      <p class="err" id="f-err" role="alert" hidden></p>
+      <button class="btn btn-primary btn-block" type="submit" id="f-submit">[[Send request||অনুরোধ পাঠান]]</button>
+      <p class="form-note" style="margin-top:0">[[We use your details only for this request. See our <a href="privacy.html">Privacy Policy</a>.||আপনার তথ্য শুধু এই অনুরোধের কাজে ব্যবহার হয়। দেখুন আমাদের <a href="privacy.html">প্রাইভেসি পলিসি</a>।]]</p>
+    </form>
+  </div>
+  <div class="ok" id="lead-ok" hidden>
+    <div class="tick">{{i:check}}</div>
+    <h3 id="ok-h"></h3>
+    <p id="ok-msg"></p>
+    <button type="button" class="btn btn-soft" data-close>[[OK||ঠিক আছে]]</button>
+  </div>
+</dialog>

@@ -3,6 +3,7 @@
 
 Options -Indexes
 DirectoryIndex index.html
+ErrorDocument 404 /404.html
 
 <IfModule mod_mime.c>
   AddType application/javascript .js
@@ -15,6 +16,69 @@ DirectoryIndex index.html
   RewriteEngine On
   # If the site is in a subfolder, set e.g. RewriteBase /folder/
   RewriteBase /
+
+  # Pages of the previous design → their new place (keep in step with src/lib/design/legacy.js)
+  RewriteRule ^plans/?$ /pricing/#erp [R=301,NE,L]
+  RewriteRule ^get-quote/?$ /contact/?topic=quote#form [R=301,NE,L]
+  RewriteRule ^choose-apps/?$ /pricing/ [R=301,NE,L]
+  RewriteRule ^core-hr/?$ /products/#hrm [R=301,NE,L]
+  RewriteRule ^devices/?$ /products/#hardware [R=301,NE,L]
+  RewriteRule ^devices/hardware/?$ /products/#hardware [R=301,NE,L]
+  RewriteRule ^products/accounts/?$ /products/#accounts [R=301,NE,L]
+  RewriteRule ^products/attendance-management/?$ /products/#hrm [R=301,NE,L]
+  RewriteRule ^products/crm/?$ /products/#crm [R=301,NE,L]
+  RewriteRule ^products/digital-notice-board/?$ /products/#hrm [R=301,NE,L]
+  RewriteRule ^products/distribution/?$ /products/#accounts [R=301,NE,L]
+  RewriteRule ^products/ecommerce/?$ /products/#ecommerce [R=301,NE,L]
+  RewriteRule ^products/employee-management/?$ /products/#hrm [R=301,NE,L]
+  RewriteRule ^products/employee-tracking/?$ /products/#hrm [R=301,NE,L]
+  RewriteRule ^products/expense-management/?$ /products/#accounts [R=301,NE,L]
+  RewriteRule ^products/face-recognition/?$ /products/#hardware [R=301,NE,L]
+  RewriteRule ^products/gamezone/?$ /products/#gamezone [R=301,NE,L]
+  RewriteRule ^products/geo-fencing/?$ /products/#hrm [R=301,NE,L]
+  RewriteRule ^products/hotel-booking/?$ /products/#hotel [R=301,NE,L]
+  RewriteRule ^products/hrm/?$ /products/#hrm [R=301,NE,L]
+  RewriteRule ^products/inventory/?$ /products/#inventory [R=301,NE,L]
+  RewriteRule ^products/invoicing/?$ /products/#accounts [R=301,NE,L]
+  RewriteRule ^products/leaves-management/?$ /products/#hrm [R=301,NE,L]
+  RewriteRule ^products/notifications/?$ /products/#sms [R=301,NE,L]
+  RewriteRule ^products/payroll/?$ /products/#hrm [R=301,NE,L]
+  RewriteRule ^products/point-of-sale/?$ /products/#pos [R=301,NE,L]
+  RewriteRule ^products/restaurant/?$ /products/#pos [R=301,NE,L]
+  RewriteRule ^products/security/?$ /products/#hrm [R=301,NE,L]
+  RewriteRule ^products/shift-management/?$ /products/#hrm [R=301,NE,L]
+  RewriteRule ^products/task-management/?$ /products/#hrm [R=301,NE,L]
+  RewriteRule ^products/tax-management/?$ /products/#vat [R=301,NE,L]
+  RewriteRule ^devices/hardware/tipsoi-tc-03-exit-reader/?$ /products/#hardware [R=301,NE,L]
+  RewriteRule ^devices/hardware/tipsoi-rfid-card-reader/?$ /products/#hardware [R=301,NE,L]
+  RewriteRule ^devices/hardware/tipsoi-tf-80/?$ /products/#hardware [R=301,NE,L]
+  RewriteRule ^devices/hardware/tipsoi-fastface-5-lite/?$ /products/#hardware [R=301,NE,L]
+  RewriteRule ^devices/hardware/tipsoi-fastface-5/?$ /products/#hardware [R=301,NE,L]
+  RewriteRule ^devices/hardware/tipsoi-fastface-5-pro/?$ /products/#hardware [R=301,NE,L]
+  RewriteRule ^devices/hardware/tipsoi-fastface-5-pro-fp/?$ /products/#hardware [R=301,NE,L]
+  RewriteRule ^devices/hardware/tipsoi-fastface-7-lite/?$ /products/#hardware [R=301,NE,L]
+  RewriteRule ^devices/hardware/tipsoi-fastface-8/?$ /products/#hardware [R=301,NE,L]
+  RewriteRule ^devices/hardware/tipsoi-fastface-8-lite/?$ /products/#hardware [R=301,NE,L]
+  RewriteRule ^devices/hardware/tipsoi-fastface-go-lite/?$ /products/#hardware [R=301,NE,L]
+  RewriteRule ^devices/hardware/tipsoi-fastface-go/?$ /products/#hardware [R=301,NE,L]
+  RewriteRule ^devices/hardware/tipsoi-prompt-p40/?$ /products/#hardware [R=301,NE,L]
+  RewriteRule ^devices/hardware/tipsoi-prompt-p310/?$ /products/#hardware [R=301,NE,L]
+  RewriteRule ^devices/hardware/tipsoi-prompt-p205/?$ /products/#hardware [R=301,NE,L]
+  RewriteRule ^devices/tipsoi-tc-03-exit-reader/?$ /products/#hardware [R=301,NE,L]
+  RewriteRule ^devices/tipsoi-rfid-card-reader/?$ /products/#hardware [R=301,NE,L]
+  RewriteRule ^devices/tipsoi-tf-80/?$ /products/#hardware [R=301,NE,L]
+  RewriteRule ^devices/tipsoi-fastface-5-lite/?$ /products/#hardware [R=301,NE,L]
+  RewriteRule ^devices/tipsoi-fastface-5/?$ /products/#hardware [R=301,NE,L]
+  RewriteRule ^devices/tipsoi-fastface-5-pro/?$ /products/#hardware [R=301,NE,L]
+  RewriteRule ^devices/tipsoi-fastface-5-pro-fp/?$ /products/#hardware [R=301,NE,L]
+  RewriteRule ^devices/tipsoi-fastface-7-lite/?$ /products/#hardware [R=301,NE,L]
+  RewriteRule ^devices/tipsoi-fastface-8/?$ /products/#hardware [R=301,NE,L]
+  RewriteRule ^devices/tipsoi-fastface-8-lite/?$ /products/#hardware [R=301,NE,L]
+  RewriteRule ^devices/tipsoi-fastface-go-lite/?$ /products/#hardware [R=301,NE,L]
+  RewriteRule ^devices/tipsoi-fastface-go/?$ /products/#hardware [R=301,NE,L]
+  RewriteRule ^devices/tipsoi-prompt-p40/?$ /products/#hardware [R=301,NE,L]
+  RewriteRule ^devices/tipsoi-prompt-p310/?$ /products/#hardware [R=301,NE,L]
+  RewriteRule ^devices/tipsoi-prompt-p205/?$ /products/#hardware [R=301,NE,L]
 
   # Pass through existing files, _next assets, and static extensions (prevents broken JS/CSS)
   RewriteCond %{REQUEST_FILENAME} -f [OR]

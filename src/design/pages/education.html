@@ -1,0 +1,101 @@
+<section class="p-hero edu-hero">
+  <div class="tiles" aria-hidden="true"><i></i><i class="g"></i><i></i><i class="o"></i><i></i><i class="g"></i><i class="o"></i><i></i><i class="g"></i><i class="d"></i><i></i><i></i><i></i><i class="g"></i><i></i><i></i><i class="o"></i><i class="g"></i></div>
+  <div class="wrap">
+    <p class="crumb"><a href="index.html">[[Home||হোম]]</a> / [[Education||এডুকেশন]]</p>
+    <h1>[[Learn ERP17, one step at a time||ধাপে ধাপে ERP17 শিখুন]]</h1>
+    <p class="lede">[[Video tutorials and step-by-step guides for every module, sorted by topic so you can find an answer in seconds.||প্রতিটি মডিউলের ভিডিও টিউটোরিয়াল আর ধাপে ধাপে গাইড, বিষয় অনুযায়ী সাজানো, যাতে কয়েক সেকেন্ডেই উত্তর খুঁজে পান।]]</p>
+    <form class="search big" role="search">
+      {{i:search}}
+      <label class="sr" for="edu-q">[[Search lessons||লেসন খুঁজুন]]</label>
+      <input id="edu-q" type="search" data-fsearch autocomplete="off" {{ph:What do you want to learn? Try "payroll" or "Mushak"||কী শিখতে চান? যেমন "বেতন" বা "মূসক"}}>
+      <button class="btn btn-primary" type="submit">[[Search||খুঁজুন]]</button>
+    </form>
+    <div class="pop"><span>[[Popular:||জনপ্রিয়:]]</span>
+<!--@edu-popular-->
+    </div>
+  </div>
+</section>
+
+<!-- ===== নতুনদের জন্য ===== -->
+<section class="band tight">
+  <div class="wrap">
+    <div class="path" style="margin-top:0">
+      <span class="eyebrow on-dark">[[New to ERP17?||ERP17-এ নতুন?]]</span>
+      <h2>[[Start here: four steps to your first day||এখান থেকে শুরু করুন: প্রথম দিনের আগে চারটি ধাপ]]</h2>
+      <ol class="steps learn-steps">
+<!--@edu-path-->
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ===== বিষয় অনুযায়ী ===== -->
+<section class="band soft" id="topics">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="eyebrow">[[Browse by topic||বিষয় অনুযায়ী দেখুন]]</span>
+        <h2>[[Pick the module you use||যে মডিউল ব্যবহার করেন সেটি বাছুন]]</h2>
+      </div>
+    </div>
+    <div class="cat-tiles" role="group" {{aria:Topics||বিষয়}}>
+<!--@edu-tiles-->
+    </div>
+  </div>
+</section>
+
+<!-- ===== সব লেসন ===== -->
+<section class="band" id="library" data-fanchor>
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="eyebrow">[[Lesson library||লেসন লাইব্রেরি]]</span>
+        <h2>[[Videos and guides||ভিডিও ও গাইড]]</h2>
+      </div>
+    </div>
+    <div class="fbar">
+      <div class="pills" role="group" {{aria:Lesson type||লেসনের ধরন}}>
+        <button type="button" data-f="type" data-v="all">[[All lessons||সব লেসন]]</button>
+        <button type="button" data-f="type" data-v="video">{{i:video}} [[Videos||ভিডিও]]</button>
+        <button type="button" data-f="type" data-v="guide">{{i:book}} [[Guides||গাইড]]</button>
+      </div>
+      <div class="f-status">
+        <span data-fcount data-one="lesson" data-many="lessons" data-bn="লেসন">[[<!--@edu-total--> lessons||<!--@edu-total-bn-->টি লেসন]]</span>
+        <button class="clear" type="button" data-fclear hidden>{{i:x}} [[Clear filters||ফিল্টার মুছুন]]</button>
+      </div>
+    </div>
+
+    <div class="cards" data-flist="12">
+<!--@edu-grid-->
+    </div>
+    <div class="more-wrap"><button class="btn btn-outline" type="button" data-fmore hidden>[[Load more lessons||আরও লেসন দেখুন]]</button></div>
+
+    <div class="empty" data-fempty hidden>
+      <b>[[No lessons match that search||এই খোঁজার সাথে মেলে এমন লেসন নেই]]</b>
+      <p>[[Try a shorter word, pick another topic, or ask our support team.||ছোট কোনো শব্দে খুঁজুন, অন্য বিষয় বাছুন, অথবা আমাদের সাপোর্ট টিমকে জিজ্ঞেস করুন।]]</p>
+      <div class="btns" style="justify-content:center">
+        <button class="btn btn-soft" type="button" data-fclear>[[Show all lessons||সব লেসন দেখুন]]</button>
+        <a class="btn btn-outline" href="contact.html?topic=support#form">[[Ask support||সাপোর্টে জিজ্ঞেস করুন]]</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== সাহায্য ===== -->
+<section class="band soft tight">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="eyebrow">[[Still stuck?||এখনো আটকে আছেন?]]</span>
+        <h2>[[Talk to a person||একজন মানুষের সাথে কথা বলুন]]</h2>
+      </div>
+    </div>
+    <div class="svc-cards">
+      <div class="svc-card"><span class="ic-tile">{{i:wa}}</span><div><h3>[[WhatsApp or call||WhatsApp বা কল]]</h3><p>[[01982-211000, for quick questions about using ERP17.||০১৯৮২-২১১০০০, ERP17 ব্যবহারের ছোটখাটো প্রশ্নে।]]</p><a class="link-arrow" href="https://wa.me/8801982211000" target="_blank" rel="noopener">[[Message us||মেসেজ দিন]] {{i:arrow}}</a></div></div>
+      <div class="svc-card"><span class="ic-tile">{{i:tool}}</span><div><h3>[[Support request||সাপোর্টের অনুরোধ]]</h3><p>[[For a problem in your account, send the details and we will get back to you.||অ্যাকাউন্টে কোনো সমস্যা হলে বিস্তারিত পাঠান, আমরা যোগাযোগ করব।]]</p><a class="link-arrow" href="contact.html?topic=support#form">[[Send a request||অনুরোধ পাঠান]] {{i:arrow}}</a></div></div>
+      <div class="svc-card"><span class="ic-tile">{{i:crm}}</span><div><h3>[[Training for your team||আপনার টিমের ট্রেনিং]]</h3><p>[[New users or a new module? Ask us about a training session.||নতুন ইউজার বা নতুন মডিউল? ট্রেনিং সেশনের কথা আমাদের জানান।]]</p><a class="link-arrow" href="contact.html?topic=other#form">[[Ask about training||ট্রেনিং নিয়ে জানতে চান]] {{i:arrow}}</a></div></div>
+    </div>
+  </div>
+</section>
+
+<!--@sub-band-->

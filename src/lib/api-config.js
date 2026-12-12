@@ -20,6 +20,21 @@ export function buildWebsiteLeadsApiUrl(path = "") {
   return `${WEBSITE_LEADS_API_PREFIX}${normalizedPath}`;
 }
 
+/**
+ * Endpoints and CRM ids used by the browser scripts in public/assets/js
+ * (contact form → expert sessions, pricing order/demo form → CRM website leads).
+ * Written into the page as window.ERP17_API by app/layout.js.
+ */
+export const browserApiConfig = {
+  expertSessionsUrl: buildApiUrl("/expert-sessions"),
+  websiteLeadsUrl: buildWebsiteLeadsApiUrl("/crm/website-leads"),
+  organizationId:
+    process.env.NEXT_PUBLIC_ERP17_ORGANIZATION_ID ||
+    "4afeebf7-5427-4753-8ee3-2c9b2b3c2658",
+  companyId: process.env.NEXT_PUBLIC_ERP17_COMPANY_ID || "",
+  branchId: process.env.NEXT_PUBLIC_ERP17_BRANCH_ID || "",
+};
+
 export const apiConfig = {
   baseUrl: API_BASE_URL,
   apiPrefix: API_PREFIX,

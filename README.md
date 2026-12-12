@@ -1,36 +1,62 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# ERP17 website
 
-## Getting Started
-
-First, run the development server:
+Next.js 15 static export (`npm run build` → `out/`) of the ERP17 website, in the bilingual
+(English / বাংলা) ERP17 design.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm run dev        # http://localhost:3000
+npm run build      # static site in out/ (fetches blogs, educations and newsletters from the API)
+npm run preview    # serve out/ on :3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## How the pages are made
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+Every page is HTML in the design's own markup, rendered to static HTML at build time by
+`src/components/site/DesignPage.js`. `public/assets/js/site.js` makes it interactive (language
+switch, menus, filters, video popup, forms); the pricing page also loads `public/assets/js/pricing.js`.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| What | Where |
+|---|---|
+| Page text (home, products, about, pricing, contact, portfolio, policies, 404) | `src/design/pages/*.html` |
+| Header, menus, footer, closing CTA | `src/lib/design/shell.js` |
+| Case studies (portfolio) and written guides (education) | `src/design/content/cases/`, `src/design/content/learn/` |
+| Clients, testimonials, video stories / education topics and "Start here" steps | `src/design/data/portfolio.json`, `education.json` |
+| Page titles and descriptions | `src/lib/design/pages.js` |
+| Prices, packages, add-ons | `public/assets/js/pricing.js` (data at the top) |
+| Colours, fonts, layout | `src/app/globals.css` |
+| Icons | `src/lib/design/icons.js` |
+| Images | `public/assets/img/` |
 
-## Learn More
+Markup in the page files:
 
-To learn more about Next.js, take a look at the following resources:
+| Write | Result |
+|---|---|
+| `[[Free Demo\|\|ফ্রি ডেমো]]` | text in both languages |
+| `{{i:crm}}` | icon |
+| `{{ph:Your name\|\|আপনার নাম}}` / `{{aria:…}}` / `{{alt:…}}` | placeholder / aria-label / alt in both languages |
+| `{{opt:demo\|Free demo\|\|ফ্রি ডেমো}}` | `<option>` in both languages |
+| `href="pricing.html#crm"` | the design's file names; turned into this site's routes (`/pricing/#crm`) |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+The first language for new visitors is `DEFAULT_LANG` in `src/lib/design/markup.js`;
+`?lang=en` or `?lang=bn` on any URL sets it.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## APIs
 
-## Deploy on Vercel
+| Page / form | API | Code |
+|---|---|---|
+| `/blog/`, `/blog/<id>/` | `GET /api/blogs`, `/api/blogs/<id>` | `src/lib/blogs-api.js` → `src/lib/design/blog.js` |
+| `/education/` (videos) | `GET /api/educations` | `src/lib/educations-api.js` → `src/lib/design/education.js` |
+| `/newsletter/`, `/newsletter/<slug>/` | `GET /api/newsletters`, `/api/newsletters/<id>` | `src/lib/newsletters.js` → `src/lib/design/newsletter.js` |
+| Contact form; "Get free advice" on pricing | `POST /api/expert-sessions` | `public/assets/js/site.js`, `pricing.js` |
+| Pricing order / package demo | `POST <leads host>/api/crm/website-leads` | `public/assets/js/pricing.js` |
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Hosts and CRM ids come from `src/lib/api-config.js` (`NEXT_PUBLIC_API_BASE_URL`,
+`NEXT_PUBLIC_WEBSITE_LEADS_API_BASE_URL`, `NEXT_PUBLIC_ERP17_ORGANIZATION_ID`, `…_COMPANY_ID`,
+`…_BRANCH_ID`). API content is fetched at build time, so rebuild to publish new posts.
+If a form cannot reach the API, the visitor gets a WhatsApp message with their details instead.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Old URLs
+
+Pages of the previous design (`/products/<module>/`, `/plans/`, `/get-quote/`, `/choose-apps/`,
+`/devices/…`, `/core-hr/`) redirect to their new place: `src/lib/design/legacy.js` (static
+redirect pages) and the matching 301 rules in `public/.htaccess`.

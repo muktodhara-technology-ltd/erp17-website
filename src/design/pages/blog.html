@@ -1,0 +1,38 @@
+<section class="p-hero">
+  <div class="tiles" aria-hidden="true"><i></i><i class="g"></i><i></i><i class="o"></i><i></i><i class="g"></i><i class="o"></i><i></i><i class="g"></i><i class="d"></i><i></i><i></i><i></i><i class="g"></i><i></i><i></i><i class="o"></i><i class="g"></i></div>
+  <div class="wrap">
+    <p class="crumb"><a href="index.html">[[Home||হোম]]</a> / [[Blog||ব্লগ]]</p>
+    <h1>[[The ERP17 Blog||ERP17 ব্লগ]]</h1>
+    <p class="lede">[[Practical tips for running a business in Bangladesh, news from the ERP17 team, and stories from the businesses that use it.||বাংলাদেশে ব্যবসা চালানোর কাজের টিপস, ERP17 টিমের খবর, আর যাঁরা ERP17 ব্যবহার করছেন তাঁদের গল্প।]]</p>
+  </div>
+</section>
+
+<section class="band" id="posts" data-fanchor>
+  <div class="wrap">
+    <div class="fbar">
+      <div class="pills" role="group" {{aria:Filter by category||ক্যাটাগরি অনুযায়ী দেখুন}}>
+<!--@blog-pills-->
+      </div>
+      <form class="search" role="search">
+        {{i:search}}
+        <label class="sr" for="blog-q">[[Search the blog||ব্লগে খুঁজুন]]</label>
+        <input id="blog-q" type="search" data-fsearch autocomplete="off" {{ph:Search posts||পোস্ট খুঁজুন}}>
+      </form>
+    </div>
+
+<!--@blog-featured-->
+
+    <div class="cards" data-flist="9">
+<!--@blog-grid-->
+    </div>
+
+    <div class="empty" data-fempty hidden>
+      <b>[[No posts match your search||আপনার খোঁজার সাথে মেলে এমন পোস্ট নেই]]</b>
+      <p>[[Try another word, or browse all posts.||অন্য শব্দে খুঁজুন, অথবা সব পোস্ট দেখুন।]]</p>
+      <button class="btn btn-soft" type="button" data-fclear>[[Show all posts||সব পোস্ট দেখুন]]</button>
+    </div>
+    <div class="more-wrap"><button class="btn btn-outline" type="button" data-fmore hidden>[[Load more posts||আরও পোস্ট দেখুন]]</button></div>
+  </div>
+</section>
+
+<!--@sub-band-->

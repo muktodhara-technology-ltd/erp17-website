@@ -1,24 +1,18 @@
-import HeroSection from "@/components/modules/hero";
-import IndustriesWeEmpower from "@/components/modules/industriesWeEmpower";
-import HrFeatures from "@/components/modules/hrFeatures";
-import HrApp from "@/components/modules/hr-app";
-import Erp17CloudSolution from "@/components/modules/erp17CloudSolution";
-import Faq from "@/components/modules/faq";
-import CloudOrganogramSection from "@/components/modules/CloudOrganogramSection";
+import DesignPage from "@/components/site/DesignPage";
+import { PAGES, pageMetadata, pageSource } from "@/lib/design/pages";
 
-export default function Home() {
+const page = PAGES.index;
+
+export const metadata = pageMetadata(page);
+
+export default function HomePage() {
   return (
-    <div className="bg-white">
-      <HeroSection />
-      <IndustriesWeEmpower />
-      <HrFeatures />
-
-      <CloudOrganogramSection />
-
-      <HrApp />
-      <Erp17CloudSolution />
-
-      <Faq />
-    </div>
+    <DesignPage
+      cur={page.cur}
+      final={page.final}
+      mainClassName={page.mainClass}
+      html={pageSource("index")}
+      where={page.file}
+    />
   );
 }
