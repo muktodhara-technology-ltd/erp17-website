@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect } from "react";
 
 /* Shown only if a page throws in the browser; every page is pre-rendered HTML. */
@@ -25,10 +26,10 @@ export default function Error({ error, reset }) {
             <span lang="en">Try again</span>
             <span lang="bn">আবার চেষ্টা করুন</span>
           </button>
-          <a className="btn btn-outline btn-lg" href="/">
+          <Link className="btn btn-outline btn-lg" href="/">
             <span lang="en">Go to home</span>
             <span lang="bn">হোমে যান</span>
-          </a>
+          </Link>
         </div>
       </section>
     </main>
