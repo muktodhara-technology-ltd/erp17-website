@@ -348,7 +348,10 @@ img{max-width:100%;height:auto}
 .skip:focus{left:12px}
 
 /* ===== Header ===== */
-.site-head{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+/* The blur sits on a pseudo-element: backdrop-filter on .site-head itself would make the header the
+   containing block for the fixed mobile menu, collapsing it to the header's height. */
+.site-head{position:sticky;top:0;z-index:40;border-bottom:1px solid var(--line)}
+.site-head::before{content:"";position:absolute;inset:0;z-index:-1;background:rgba(255,255,255,.95);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 .site-head .wrap{height:72px;display:flex;align-items:center;gap:20px}
 .brand{display:flex;align-items:center;flex-shrink:0}
 .brand img{height:34px;width:auto;display:block}
@@ -376,20 +379,66 @@ img{max-width:100%;height:auto}
 .lang{display:inline-flex;border:1.5px solid var(--line);border-radius:999px;padding:3px;background:#fff}
 .lang button{border:0;background:transparent;border-radius:999px;padding:5px 11px;font-weight:700;font-size:13.5px;color:var(--muted);min-height:34px}
 .lang button[aria-pressed="true"]{background:var(--char);color:#fff}
-.burger{display:none;border:0;background:var(--soft);width:44px;height:44px;border-radius:12px;color:var(--ink);place-items:center}
+.burger{display:none;border:0;background:var(--soft);width:44px;height:44px;border-radius:12px;color:var(--ink);place-items:center;transition:background .15s,color .15s}
+.burger:hover{background:var(--brand-50);color:var(--brand-800)}
+.burger[aria-expanded="true"]{background:var(--char);color:#fff}
 .burger svg{width:22px;height:22px}
 .m-menu{display:none}
 @media (max-width:1080px){
   .menu,.head-cta .btn{display:none}
   .burger{display:grid}
   .head-cta{margin-left:auto}
-  .m-menu.open{display:block;position:fixed;inset:72px 0 0;z-index:39;background:#fff;overflow:auto;padding:12px 16px 32px;border-top:1px solid var(--line)}
-  .m-menu a,.m-menu summary{display:flex;align-items:center;justify-content:space-between;min-height:52px;padding:0 6px;border-bottom:1px solid var(--line);font-weight:700;font-size:17px;color:var(--ink);text-decoration:none;cursor:pointer;list-style:none}
-  .m-menu summary::-webkit-details-marker{display:none}
-  .m-menu details[open] summary svg{transform:rotate(180deg)}
-  .m-menu details a{font-weight:600;font-size:15.5px;min-height:46px;padding-left:18px;color:var(--ink-2)}
-  .m-menu .btn{margin-top:18px;width:100%;min-height:50px;border:0;color:#fff}
+
+  /* Mobile menu: a scrim below the header with a panel on top (full width on phones, a drawer on tablets) */
+  .m-menu{display:flex;justify-content:flex-end;position:fixed;inset:73px 0 0;z-index:39;background:rgba(20,24,20,.38);
+    opacity:0;visibility:hidden;transition:opacity .22s ease,visibility 0s linear .22s}
+  .m-menu.open{opacity:1;visibility:visible;transition:opacity .22s ease}
+  .m-panel{display:flex;flex-direction:column;width:100%;max-width:440px;height:100%;background:#fff;overflow-y:auto;overscroll-behavior:contain;
+    box-shadow:-18px 0 50px rgba(20,24,20,.14);transform:translateX(24px);transition:transform .26s cubic-bezier(.2,.8,.2,1)}
+  .m-menu.open .m-panel{transform:none}
+  @media (max-width:560px){
+    .m-panel{max-width:none;box-shadow:none;transform:translateY(-10px)}
+  }
+
+  .m-list{display:grid;gap:2px;padding:14px 14px 8px}
+  .m-link{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:52px;padding:0 14px;border-radius:12px;
+    font-weight:700;font-size:17px;color:var(--ink);text-decoration:none;cursor:pointer;list-style:none;transition:background .15s,color .15s}
+  .m-link:hover{background:var(--soft)}
+  .m-link[aria-current="page"],.m-link.cur{color:var(--brand-800);background:var(--brand-50)}
+  .m-link[aria-current="page"]::after{content:"";width:7px;height:7px;border-radius:50%;background:var(--brand-500)}
+  .m-group > summary::-webkit-details-marker{display:none}
+  .m-group > summary svg{width:18px;height:18px;color:var(--muted);transition:transform .2s}
+  .m-group[open] > summary svg{transform:rotate(180deg);color:var(--brand-700)}
+  .m-group[open] > summary{background:var(--soft)}
+  .m-group[open] > summary.cur{background:var(--brand-50)}
+
+  .m-sub{padding:10px 4px 14px;animation:m-sub-in .22s ease}
+  .m-sub h6{margin:6px 10px 8px;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+  .m-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-bottom:10px}
+  .m-grid a{display:flex;align-items:center;gap:10px;min-height:54px;padding:8px 10px;border:1px solid var(--line);border-radius:12px;
+    color:var(--ink);text-decoration:none;font-weight:600;font-size:14px;line-height:1.3;transition:border-color .15s,background .15s}
+  .m-grid a:hover{border-color:var(--brand-200);background:var(--brand-50)}
+  .m-sub .ic-tile{width:34px;height:34px;border-radius:10px}
+  .m-sub .ic-tile svg{width:18px;height:18px}
+  .m-more{display:inline-flex;align-items:center;gap:6px;margin:2px 10px 0;font-weight:700;font-size:14.5px;color:var(--brand-800);text-decoration:none}
+  .m-more svg{width:16px;height:16px}
+  .m-res{display:grid;gap:2px}
+  .m-res a{display:flex;align-items:center;gap:12px;padding:9px 10px;border-radius:12px;color:var(--ink);text-decoration:none}
+  .m-res a:hover{background:var(--soft)}
+  .m-res a[aria-current="page"]{background:var(--brand-50)}
+  .m-res b{display:block;font-size:15px;line-height:1.3}
+  .m-res small{display:block;color:var(--muted);font-size:13px;line-height:1.35}
+
+  .m-foot{margin-top:auto;padding:16px 14px max(18px,env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);background:var(--soft);display:grid;gap:10px}
+  .m-foot .btn{width:100%;min-height:50px;font-size:16px}
+  .m-quick{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .m-quick a{display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px;border-radius:12px;border:1.5px solid var(--line);
+    background:#fff;color:var(--ink);font-weight:700;font-size:14.5px;text-decoration:none;transition:border-color .15s,color .15s}
+  .m-quick a:hover{border-color:var(--brand-500);color:var(--brand-800)}
+  .m-quick svg{width:18px;height:18px;color:var(--brand-700)}
 }
+@media (max-width:360px){.m-grid{grid-template-columns:1fr}}
+@keyframes m-sub-in{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
 @media (max-width:420px){.brand img{height:28px}.lang button{padding:5px 8px}}
 
 /* ===== সেকশন ===== */

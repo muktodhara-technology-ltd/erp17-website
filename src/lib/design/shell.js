@@ -41,15 +41,19 @@ export const skipLink = () => "[[Skip to content||মূল অংশে যা�
 /** Inner HTML of <header class="site-head">. `cur` = which menu item to highlight. */
 export function headerInner(cur = "") {
   const c = (p) => (cur === p ? ' aria-current="page"' : "");
-  const mobLinks = [...MEGA_ITEMS, ...MEGA_ITEMS_2]
-    .map(([a, , en, bn]) => `<a href="product.html#${a}">[[${en}||${bn}]]</a>`)
-    .join("\n");
+  const mobTile = ([a, ic, en, bn]) =>
+    `        <a href="product.html#${a}"><span class="ic-tile">{{i:${ic}}}</span><span>[[${en}||${bn}]]</span></a>`;
+  const mobLinks = (items) => items.map(mobTile).join("\n");
   const resLinks = RES_ITEMS.map(
     ([pg, k, ic, en, bn, le, lb]) =>
       `          <a href="${pg}"${c(k)}><span class="ic-tile">{{i:${ic}}}</span>` +
       `<span><b>[[${en}||${bn}]]</b><small>[[${le}||${lb}]]</small></span></a>`,
   ).join("\n");
-  const resMob = RES_ITEMS.map(([pg, k, , en, bn]) => `    <a href="${pg}"${c(k)}>[[${en}||${bn}]]</a>`).join("\n");
+  const resMob = RES_ITEMS.map(
+    ([pg, k, ic, en, bn, le, lb]) =>
+      `        <a href="${pg}"${c(k)}><span class="ic-tile">{{i:${ic}}}</span>` +
+      `<span><b>[[${en}||${bn}]]</b><small>[[${le}||${lb}]]</small></span></a>`,
+  ).join("\n");
 
   return `
   <div class="wrap">
@@ -83,17 +87,41 @@ ${resLinks}
     </div>
   </div>
   <nav class="m-menu" id="m-menu" {{aria:Mobile menu||মোবাইল মেনু}}>
-    <a href="index.html"${c("home")}>[[Home||হোম]]</a>
-    <details><summary>[[Products||প্রোডাক্ট]] {{i:chev}}</summary>
-${mobLinks}
-    </details>
-    <a href="about.html"${c("about")}>[[About Us||আমাদের সম্পর্কে]]</a>
-    <a href="pricing.html"${c("pricing")}>[[Pricing||প্রাইসিং]]</a>
-    <details${RES_CUR.has(cur) ? " open" : ""}><summary>[[Resources||রিসোর্স]] {{i:chev}}</summary>
+    <div class="m-panel">
+      <div class="m-list">
+        <a class="m-link" href="index.html"${c("home")}>[[Home||হোম]]</a>
+        <details class="m-group"${cur === "product" ? " open" : ""}>
+          <summary class="m-link${cur === "product" ? " cur" : ""}">[[Products||প্রোডাক্ট]] {{i:chev}}</summary>
+          <div class="m-sub">
+            <h6>[[Business modules||বিজনেস মডিউল]]</h6>
+            <div class="m-grid">
+${mobLinks(MEGA_ITEMS)}
+            </div>
+            <h6>[[Industry solutions & communication||ইন্ডাস্ট্রি সলিউশন ও কমিউনিকেশন]]</h6>
+            <div class="m-grid">
+${mobLinks(MEGA_ITEMS_2)}
+            </div>
+            <a class="m-more" href="pricing.html#erp">[[Compare ERP plans||ERP প্ল্যান তুলনা করুন]] {{i:arrow}}</a>
+          </div>
+        </details>
+        <a class="m-link" href="about.html"${c("about")}>[[About Us||আমাদের সম্পর্কে]]</a>
+        <a class="m-link" href="pricing.html"${c("pricing")}>[[Pricing||প্রাইসিং]]</a>
+        <details class="m-group"${RES_CUR.has(cur) ? " open" : ""}>
+          <summary class="m-link${RES_CUR.has(cur) ? " cur" : ""}">[[Resources||রিসোর্স]] {{i:chev}}</summary>
+          <div class="m-sub m-res">
 ${resMob}
-    </details>
-    <a href="contact.html"${c("contact")}>[[Contact||যোগাযোগ]]</a>
-    <a class="btn btn-primary" href="contact.html?topic=demo#form">[[Book a Free Demo||ফ্রি ডেমো বুক করুন]]</a>
+          </div>
+        </details>
+        <a class="m-link" href="contact.html"${c("contact")}>[[Contact||যোগাযোগ]]</a>
+      </div>
+      <div class="m-foot">
+        <a class="btn btn-primary" href="contact.html?topic=demo#form">[[Book a Free Demo||ফ্রি ডেমো বুক করুন]]</a>
+        <div class="m-quick">
+          <a href="tel:+8801982211000">{{i:phone}} <span lang="en">01982-211000</span><span lang="bn">০১৯৮২-২১১০০০</span></a>
+          <a href="https://wa.me/8801982211000" target="_blank" rel="noopener">{{i:wa}} WhatsApp</a>
+        </div>
+      </div>
+    </div>
   </nav>`;
 }
 

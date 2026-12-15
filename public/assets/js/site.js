@@ -107,7 +107,13 @@ document.querySelectorAll('.menu .dd').forEach(dd => {
     document.body.style.overflow = v ? 'hidden' : '';
   };
   b.addEventListener('click', () => set(!m.classList.contains('open')));
-  m.addEventListener('click', e => { if (e.target.closest('a')) set(false); });
+  // লিংকে চাপলে বা প্যানেলের বাইরের ছায়ায় চাপলে বন্ধ
+  m.addEventListener('click', e => { if (e.target === m || e.target.closest('a')) set(false); });
+  // Products / Resources — একটি খুললে অন্যটি বন্ধ
+  const groups = [...m.querySelectorAll('details')];
+  groups.forEach(d => d.addEventListener('toggle', () => {
+    if (d.open) groups.forEach(o => { if (o !== d) o.open = false; });
+  }));
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && m.classList.contains('open')) { set(false); b.focus(); } });
   window.addEventListener('resize', () => { if (window.innerWidth > 1080) set(false); });
 })();
